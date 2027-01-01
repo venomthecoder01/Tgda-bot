@@ -29,4 +29,12 @@ async def myid(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def info(update: Update, context: ContextTypes.DEFAULT_TYPE):
     u = update.message.from_user
-    await update.message.reply_text(f"📋 FULL INFO\n\nNaam: {u.first
+    await update.message.reply_text(f"📋 FULL INFO\n\nNaam: {u.first_name}\nUsername: @{u.username}\nID: {u.id}\nPremium: {u.is_premium}")
+
+async def love(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not context.args:
+        await update.message.reply_text("Aise likh: /love Priya")
+        return
+    name = " ".join(context.args)
+    percent = random.randint(5, 99)
+    await update.message.reply_text(f"❤️ {update.message.from_user.first_name} + {name} =
